@@ -1,0 +1,130 @@
+{
+    // Utilisez IntelliSense pour en savoir plus sur les attributs possibles.
+    // Pointez pour afficher la description des attributs existants.
+    // Pour plus d'informations, visitez : https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Hybrid Search CLI Debugger : Fichier actuel avec arguments",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/hybrid_search_cli.py",
+            "console": "integratedTerminal",
+            "args": ["rrf-search", "family movie about bears in the woods", "--limit", "25", "--rerank-method", "cross_encoder"]
+            //"args": ["rrf-search", "bear movie that gives me the lulz", "--limit", "3", "--rerank-method", "batch"]
+            //"args": ["rrf-search", "bear movie that gives me the lulz", "--limit", "25", "--enhance", "rewrite"]
+            //"args": ["rrf-search", "family fighting movie", "--limit", "25", "--enhance", "spell"]
+            //"args": ["weighted-search", "alpha bear", "--alpha", "0.5", "--limit", "10"]
+            //"program": "${file}",
+        },
+        {
+            "name": "Evaluation CLI Debugger : Fichier actuel avec arguments",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/evaluation_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--limit",
+                "5"
+            ]
+        },
+        {
+            "name": "Basic Search Debugger",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/keyword_search_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "search",
+                "Great"
+            ]
+        },
+        {
+            "name": "RRF Search Debugger",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/hybrid_search_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "rrf-search",
+                "dinosaur",
+                "--enhance",
+                "spell",
+                "--evaluate",
+                "--rerank-method",
+                "cross_encoder"
+            ]
+        },
+        {
+            "name": "RAG Debugger",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/augmented_generation_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "rag",
+                "movies about action and dinosaurs'"
+            ]
+        },
+        {
+            "name": "Describe Image Debugger",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/describe_image_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "--image",
+                "data/paddington.jpeg",
+                "--query",
+                "bear in London"
+            ]
+        },
+        {
+            "name": "Verify Image Embedding",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/multimodal_search_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "verify-image-embedding",
+                "data/paddington.jpeg"
+            ]
+        },
+        {
+            "name": "Verify Multiple Image Embeddings",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/multimodal_search_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "verify-image-embedding",
+                "data/paddington.jpeg",
+                "data/paddington.jpeg"
+            ]
+        },
+        {
+            "name": "Single Image Search",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/multimodal_search_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "image-search",
+                "data/paddington.jpeg"
+            ]
+        },
+        {
+            "name": "Full Multimodal Search",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "cli/multimodal_search_cli.py",
+            "console": "integratedTerminal",
+            "args": [
+                "multimodal-search",
+                "A scary movie of a bears in the woods",
+                "data/paddington.jpeg",
+                "data/paddington.jpeg"
+            ]
+        }
+    ]
+}

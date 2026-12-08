@@ -3,6 +3,7 @@ import os
 import pickle
 import re
 import json
+import time
 from sentence_transformers import SentenceTransformer
 from lib.search_utils import (
     CACHE_PATH,
@@ -116,6 +117,7 @@ class SemanticSearch():
         self.documents = documents
         #self.document_map = {doc.get('id'): f"{doc.get('title')}: {doc.get('description')}" for doc in self.documents}
         self.document_map = {doc.get('id'): {'title': doc.get('title'), 'description': doc.get('description')} for doc in self.documents}
+        return self.document_map
 
     def build_embeddings(self, documents):
         # Ensure that document map is populated
@@ -126,6 +128,7 @@ class SemanticSearch():
         movie_strings = [f"{info.get('title')}: {info.get('description')}" for id, info in self.document_map.items()]
         self.embeddings = self.model.encode(sentences=movie_strings, show_progress_bar=True)
         self.save_embeddings()
+        time.sleep(10) # Pause to ensure that files are saved before any attempt to load from cache is made
         return self.embeddings
     
     def load_or_create_embeddings(self, documents):
@@ -219,7 +222,7 @@ class ChunkedSemanticSearch(SemanticSearch):
                             'metadata': self.document_map.get(id).get('metadata')})
             counter += 1
             # Exit early when results limit is reached
-            if counter > limit:
+            if counter == limit:
                 return results
         return results
     # Split each movie's description into chunks and embed (title is not included)

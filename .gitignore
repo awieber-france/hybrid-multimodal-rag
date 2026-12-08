@@ -14,5 +14,8 @@ wheels/
 .DS_Store
 cache/
 
+# Access keys
+.env
+
 # Large data files to ignore
 /data/movies.json
